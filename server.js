@@ -29,7 +29,7 @@ app.post("/api/chat", async (req, res) => {
   baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
 });
     const response = await client.chat.completions.create({
-      model: "gemini-3.8-flash",
+      model: "gemini-4-hydrogen",
       messages: [
         {
           role: "system",
