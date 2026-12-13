@@ -24,9 +24,12 @@ app.post("/api/chat", async (req, res) => {
       .slice(-20)
       .map(m => ({ role: m.role, content: m.content.slice(0, 6000) }));
 
-    const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    const client = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+  baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
+});
     const response = await client.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "gemini-3.8-flash",
       messages: [
         {
           role: "system",
